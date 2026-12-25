@@ -1,15 +1,11 @@
-<aside class="logo">
-
-	{% if page.url == '/index.html' or page.url == '/' %}
-		{% assign link = '/about' %}
-		{% assign prompt = 'About the Author' %}
-	{% else %}
-		{% assign link = '/' %}
-		{% assign prompt = 'Back to Home' %}
-	{% endif %}
-
-	<a href="{{ link | prepend: site.baseurl }}">
-		<img src="https://www.gravatar.com/avatar/{{ site.author_gravatar }}.png?s=80" class="gravatar">
-	</a>
-	<span class="logo-prompt">{{ prompt }}</span>
-</aside>
+<header class="site">
+    <a class="brand" href="{{ site.baseurl }}/">
+        <img src="https://www.gravatar.com/avatar/{{ site.author_gravatar }}.png?s=80" width="40" height="40" alt="">
+        {{ site.title }}
+    </a>
+    <nav>
+        <a href="{{ site.baseurl }}/"{% if page.url == '/' %} aria-current="page"{% endif %}>Posts</a>
+        <a href="{{ site.baseurl }}/talks"{% if page.url contains '/talks' %} aria-current="page"{% endif %}>Talks</a>
+        <a href="{{ site.baseurl }}/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+</header>

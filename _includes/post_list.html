@@ -1,0 +1,14 @@
+{% assign years = include.items | group_by_exp: "item", "item.date | date: '%Y'" %}
+{% for year in years %}
+<section class="split">
+    <h2>{{ year.name }}</h2>
+    <ul class="posts">
+        {% for item in year.items %}
+        <li>
+            <a href="{{ item.url | prepend: site.baseurl }}">{{ item.title }}</a>
+            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%m.%d' }}</time>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endfor %}

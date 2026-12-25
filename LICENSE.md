@@ -1,6 +1,7 @@
 The MIT License (MIT)
 
 Copyright (c) 2015 Kyungwook, Park
+Copyright (c) 2015 Heiswayi Nrird (the-plain, 템플릿 일부)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

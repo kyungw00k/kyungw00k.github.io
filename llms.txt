@@ -1,0 +1,26 @@
+---
+layout: null
+---
+{% assign raw = 'https://raw.githubusercontent.com/kyungw00k/kyungw00k.github.io/main/' -%}
+# {{ site.title }}
+
+> {{ site.author_name }}(kyungw00k)의 개인 개발 블로그. 2004년부터 배운 것과 만든 것을 한국어로 기록한다.
+
+글은 작성한 날의 기록이라 예전 글의 버전, 명령, 링크는 지금과 다를 수 있다. 인용할 때는 글 주소와 작성일을 함께 적는다. 각 줄의 md는 마크다운 원문이다.
+
+## 안내
+
+- [소개]({{ '/about/' | absolute_url }}): 관심사와 링크
+- [RSS]({{ '/atom.xml' | absolute_url }}): 최근 글 20개 전문
+- [사이트맵]({{ '/sitemap.xml' | absolute_url }}): 전체 주소
+
+## 최근 글
+{% assign old = false %}
+{%- for post in site.posts %}
+{%- assign year = post.date | date: '%Y' | plus: 0 %}
+{%- if year < 2025 and old == false %}{% assign old = true %}
+
+## Optional
+{% endif %}
+- [{{ post.title | replace: '[', '(' | replace: ']', ')' }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}{% if post.categories.size > 0 %}, {{ post.categories | join: ', ' }}{% endif %} ([md]({{ raw }}{{ post.path | uri_escape }}))
+{%- endfor %}

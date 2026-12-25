@@ -1,32 +1,25 @@
 ---
 layout: default
 ---
-
-<noscript>
-    <style>
-        article .footnotes {
-            display: block;
-        }
-    </style>
-</noscript>
-
-<article>
-    <div class="center">
-        <h1>{{ page.title }}</h1>
-        <!-- {% if page.categories %}<h2>{% include category_links.html categories=page.categories %}</h2>{% endif %} -->
-        <time>{{ page.date | date: '%B %-d, %Y' }}</time>
-
+<article class="split">
+    <h1>{{ page.title }}</h1>
+    <div class="meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+        {% for category in page.categories %}<a href="{{ site.baseurl }}/categories/#{{ category | slugify }}">{{ category }}</a>{% endfor %}
     </div>
-
-    <div class="divider"></div>
-
-    {{ content }}
+    <div class="body">
+        {{ content }}
+    </div>
 </article>
 
-{% include comments.html %}
-
-<div class="back">
-    <a href="{{site.baseurl}}/">Back</a>
+<div class="split">
+    <div class="after">
+        <nav class="pager" aria-label="이전 글과 다음 글">
+            {% if page.previous %}<a href="{{ page.previous.url | prepend: site.baseurl }}"><small>이전 글</small>{{ page.previous.title }}</a>{% endif %}
+            {% if page.next %}<a class="next" href="{{ page.next.url | prepend: site.baseurl }}"><small>다음 글</small>{{ page.next.title }}</a>{% endif %}
+        </nav>
+        {% include comments.html %}
+    </div>
 </div>
 
 {% if jekyll.environment == 'production' %}

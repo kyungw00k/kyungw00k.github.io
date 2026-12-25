@@ -31,7 +31,6 @@ sass:
 include:            [ "robots.txt" ]
 exclude:            [ "LICENSE", "README.md", "AGENTS.md", "CLAUDE.md", "CNAME", "vendor", "Gemfile" ]
 gems:
-  - jekyll-archives
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-redirect-from
@@ -42,13 +41,6 @@ compress_html:
     clippings:      all
     ingore:
         envs:       [ "test" ]
-
-jekyll-archives:
-  enabled:
-    - categories
-  layout: category_archives
-  permalinks:
-    category: /categories/:name/
 
 collections:
   talks:

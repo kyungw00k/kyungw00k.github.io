@@ -1,0 +1,75 @@
+<div id="gh-made" hidden><h2>만든 것</h2><ul></ul></div>
+<div id="gh-recent" hidden><h2>요즘 만지는 것</h2><ul></ul></div>
+<div id="gh-pulls" hidden><h2>오픈소스 기여</h2><ul></ul></div>
+<script>
+/* 실패하거나 비로그인 호출 한도를 넘으면 해당 칸을 숨긴 채로 둔다 */
+(function () {
+  var api = 'https://api.github.com/';
+
+  function load(path) {
+    return fetch(api + path).then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); });
+  }
+
+  function el(tag, text, url) {
+    var node = document.createElement(tag);
+    node.textContent = text;
+    if (url) node.href = url;
+    return node;
+  }
+
+  function show(id, items) {
+    var box = document.getElementById(id);
+    box.querySelector('ul').append.apply(box.querySelector('ul'), items);
+    box.hidden = !items.length;
+  }
+
+  function repoItem(note) {
+    return function (repo) {
+      var item = el('li', '');
+      var text = (repo.description || '').replace(/:[a-z0-9_+-]+:\s*/g, '') || repo.language;
+      item.append(el('a', repo.name, repo.html_url), ': ' + text + ' ', el('small', note(repo)));
+      return item;
+    };
+  }
+
+  function pullItem(pull) {
+    var item = el('li', '');
+    item.append(el('a', pull.title, pull.html_url), ' ', el('small', pull.pull_request.merged_at.slice(0, 4)));
+    return item;
+  }
+
+  function own(repo) {
+    return !repo.fork && !repo.archived && repo.language && repo.name !== 'kyungw00k.github.io';
+  }
+
+  load('search/repositories?q=user:kyungw00k+archived:false&sort=stars&per_page=20').then(function (found) {
+    show('gh-made', found.items.filter(own).slice(0, 8).map(repoItem(function (repo) { return '★ ' + repo.stargazers_count; })));
+  }).catch(function () {});
+
+  load('users/kyungw00k/repos?sort=pushed&per_page=30').then(function (repos) {
+    show('gh-recent', repos.filter(own).slice(0, 5).map(repoItem(function (repo) { return repo.pushed_at.slice(0, 10); })));
+  }).catch(function () {});
+
+  load('search/issues?q=author:kyungw00k+is:pr+is:merged+is:public+-user:kyungw00k&sort=created&per_page=20').then(function (found) {
+    var groups = {};
+    found.items.forEach(function (pull) {
+      var name = pull.repository_url.split('/repos/')[1];
+      (groups[name] = groups[name] || []).push(pull);
+    });
+    show('gh-pulls', Object.keys(groups).map(function (name) {
+      var item = el('li', '');
+      var pulls = groups[name].map(pullItem);
+      item.append(el('a', name, 'https://github.com/' + name));
+      if (pulls.length > 1) {
+        var list = el('ul', '');
+        list.append.apply(list, pulls);
+        item.append(list);
+      } else {
+        item.append(': ');
+        item.append.apply(item, Array.from(pulls[0].childNodes));
+      }
+      return item;
+    }));
+  }).catch(function () {});
+})();
+</script>

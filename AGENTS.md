@@ -23,9 +23,12 @@ GitHub Pages 기본 빌드(Jekyll 3.10). 허용 목록에 없는 플러그인은
 |---|---|
 | `_posts/` | 글. 파일명이 주소(`/:year/:month/:day/:title/`)가 됨 |
 | `_layouts/post.html` | 글 화면 |
+| `_includes/post_list.html` | 연도별 목록. 홈과 Talks가 함께 씀 |
 | `_includes/head.html` | 메타 태그, canonical, Open Graph |
 | `_includes/comments.html` | giscus 댓글. GitHub Discussions의 Announcements 분류에 저장 |
-| `_sass/main.scss` | 스타일 |
+| `_includes/github.html` | 소개 페이지의 만든 것, 요즘 만지는 것, 오픈소스 기여. 방문자 브라우저가 GitHub API를 조회하므로 목록을 손으로 고치지 않음 |
+| `_sass/main.scss` | 스타일. 색은 위쪽 변수로 관리하고 라이트와 다크를 함께 고침 |
+| `llms.txt` | LLM용 글 목록. 빌드할 때 자동 생성되므로 글을 추가해도 고칠 필요 없음 |
 | `images/YYYY/MM/DD/` | 글 이미지 |
 | `digest/` | 뉴스레터 다이제스트. 레이아웃을 쓰지 않는 독립 페이지 |
 | `digest/data/` | `YYYY-MM-DD.json`, 날짜 목록 `index.json`, 최신본 사본 `latest.json` |
@@ -95,6 +98,7 @@ categories:
 - "또한", "더불어", "결론적으로", "강력한", "획기적인", "~을 통해", 굵은 머리말 불릿의 반복
 - "알아보겠습니다", "도움이 되셨길" 같은 안내 말투
 - 화살표, 가운뎃점, 줄표
+- 문단이나 글 끝의 멋 부린 비유와 격언("CSS가 없을 뿐이다" 류). 빼도 뜻이 통하면 뺌
 - 새 글 제목에 습관처럼 "삽질기" 붙이기
 
 ### 3) 예시
@@ -116,10 +120,10 @@ categories:
 
 | 대상 | 볼 것 |
 |---|---|
-| 배포 | 최근 Pages 빌드 성공 여부, 홈, 최신 글, `/atom.xml`, `/sitemap.xml` 응답 |
+| 배포 | 최근 Pages 빌드 성공 여부, 홈, 최신 글, `/atom.xml`, `/sitemap.xml`, `/llms.txt` 응답 |
 | 최근 글 | 제목 중복, 깨진 이미지와 링크, 사라진 코드 |
 | 댓글 | 답이 없는 새 댓글. 답글은 초안만 제안 |
-| `about.md` | 관심사와 링크가 지금과 맞는지. 바꿀 내용은 사용자에게 확인 |
+| `about.md` | 관심사와 링크가 지금과 맞는지. 공개된 사실만 쓰고 바꿀 내용은 사용자에게 확인 |
 | 글감 | 공개 저장소의 최근 활동에서 배운 것이 있는 작업. 제목과 근거 링크로 3개까지 제안 |
 | 외부 서비스 | 종료됐거나 응답하지 않는 스크립트, 글꼴, 위젯 |
 
@@ -139,7 +143,7 @@ docker run --rm --platform linux/amd64 -v "$PWD":/github/workspace \
 ```
 
 - **합격 기준 :** `done in`이 나오고 `Liquid Warning`과 `Error`가 없음. `Gemfile` 의존성 경고와 `gems` 지원 중단 경고는 무시
-- **화면 확인 :** 레이아웃이나 스타일을 고쳤으면 `python3 -m http.server -d _site 4000`으로 띄워 글 하나를 직접 봄
+- **화면 확인 :** 레이아웃이나 스타일을 고쳤으면 `python3 -m http.server -d _site 4000`으로 띄워 글 하나를 라이트, 다크, 모바일 폭에서 직접 봄
 - **푸시 후 :** `gh api repos/kyungw00k/kyungw00k.github.io/pages/builds/latest`가 `built`인지 보고 실제 주소를 확인함
 
 | 알려진 문제 | 상태 |
