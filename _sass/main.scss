@@ -408,3 +408,12 @@ footer {
     gap: 16px;
   }
 }
+
+.ad {
+  margin: 40px 0;
+}
+
+/* 채울 광고가 없으면 빈칸을 남기지 않음 */
+.ad:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}

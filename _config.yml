@@ -3,6 +3,8 @@ title:              "kyungw00k"
 description:        "Just another geek weblog"
 # google_verify:      epFgX0s_0RM3CdjwFcsewfXzPov2g8s9ZBOLyaIUH-o # Put your Google Verification here
 
+google_analytics:   G-LH4DKDVRE4 # GA4 측정 ID. 지우면 방문 통계가 꺼짐
+
 # Author Info
 author_name:        "Kyungwook Park"
 author_email:       parksama@gmail.com
