@@ -28,6 +28,7 @@ $ ansible-galaxy install kyungw00k.airflow
 
 하지만 실제로 Airflow를 기본 설정 그대로 사용하진 않더라.
 
+{% raw %}
 ```yaml
 - name : Airflow 설치
   hosts: airflow-manager
@@ -62,6 +63,7 @@ $ ansible-galaxy install kyungw00k.airflow
         - airflow[mysql]
         - airflow[postgres]
 ```
+{% endraw %}
 
 위 설정은...
 * Job 관리 Celery(Broker로 RabbitMQ)로

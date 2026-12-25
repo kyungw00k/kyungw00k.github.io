@@ -9,8 +9,6 @@ categories:
   - Development
 ---
 
-# Cloudflare 우회 크롤링 삽질기
-
 웹사이트를 크롤링하려고 했다. `requests`로 간단하게 될 줄 알았는데, Cloudflare가 막고 있었다. 삽질의 시작.
 
 ---

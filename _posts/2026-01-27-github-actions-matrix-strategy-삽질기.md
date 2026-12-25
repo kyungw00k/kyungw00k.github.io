@@ -9,14 +9,13 @@ categories:
   - Development
 ---
 
-# GitHub Actions Matrix Strategy 삽질기
-
 크롤러를 만들었다. URL 목록을 수집하고, 각 URL에서 데이터를 추출하는 2단계 작업.
 
 URL이 수백 개라 순차 처리하면 시간이 오래 걸린다. GitHub Actions에서 병렬로 처리하고 싶었다.
 
 ---
 
+{% raw %}
 ## 초기 구조
 
 ```yaml
@@ -327,3 +326,4 @@ GitHub Actions Matrix Strategy는 강력하지만, 동적으로 사용하려면 
 3. `max-parallel`로 rate limit 관리
 
 > 무료 CI/CD에서 병렬 처리는 Matrix Strategy가 답이다.
+{% endraw %}

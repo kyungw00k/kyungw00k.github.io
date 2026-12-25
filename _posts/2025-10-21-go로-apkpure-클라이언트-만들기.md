@@ -9,8 +9,6 @@ categories:
   - Development
 ---
 
-# Go로 APKPure 클라이언트 만들기
-
 Android 앱 자동화 도구를 만들다가, APK 파일을 자동으로 다운로드할 필요가 생겼다. Play Store는 인증이 복잡해서, APKPure를 사용하기로 했다.
 
 Python으로 된 [apkeep](https://github.com/EFForg/apkeep)이 있지만, Go 프로젝트에 임베딩하고 싶어서 Go로 포팅했다.

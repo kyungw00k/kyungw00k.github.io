@@ -9,8 +9,6 @@ categories:
   - Development
 ---
 
-# Node.js 크롤러와 Synology NAS 연동
-
 유료 ROM 사이트를 구독하고 있는데, 매번 웹에서 다운로드하기 귀찮았다. 크롤러를 만들어서 NAS에 자동으로 다운로드하게 만들었다.
 
 ---
@@ -250,6 +248,7 @@ function generateHTML(games, category) {
 
 매일 자동으로 크롤링:
 
+{% raw %}
 ```yaml
 name: Crawl
 
@@ -282,6 +281,7 @@ jobs:
           git commit -m "Update DB" || true
           git push
 ```
+{% endraw %}
 
 ---
 
