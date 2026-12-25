@@ -7,7 +7,7 @@ published: true
 status: publish
 categories:
 - Arduino
-- Node.JS
+- Node.js
 ---
 
 <iframe class="scribd_iframe_embed" src="https://www.scribd.com/embeds/61262128/content?start_page=1&view_mode=scroll&access_key=key-28wh3kqzfqbz0jc3n753&show_recommendations=true" data-auto-height="false" data-aspect-ratio="0.75" scrolling="no" id="doc_69809" width="100%" height="600" frameborder="0"></iframe>

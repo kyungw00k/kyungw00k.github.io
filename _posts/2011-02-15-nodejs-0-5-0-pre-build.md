@@ -6,7 +6,7 @@ type: post
 published: true
 status: publish
 categories:
-- Node.JS
+- Node.js
 ---
 
 (별 중요한건 아니지만 혹시) git를 통해 node를 빌드 하시려는 분들 중, Mac에서 빌드 에러가 발생할 수 있습니다.

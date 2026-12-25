@@ -7,7 +7,7 @@ published: true
 status: publish
 categories:
 - Programming
-- Javascript
+- JavaScript
 ---
 
 Get 방식으로 통신하는 여러가지 방법 중, 제가 종종 쓰는 두가지 방법을 소개해봅니다.
